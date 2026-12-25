@@ -379,7 +379,7 @@ impl Default for ParametricPreviewConfig {
 }
 
 /// WGSL compute shader (`@compute @workgroup_size(64)`) evaluating the same damped harmonic
-/// waveform as [`ParametricPreviewConfig::sample_points`] for WebGPU (`sml-kernel` / `wgpu`) dispatch.
+/// waveform as [`ParametricPreviewConfig::sample_points`] for WebGPU (`wgpu`) dispatch.
 pub const PARAMETRIC_HARMONIC_WGSL_SHADER: &str = r#"struct HarmonicParams {
     frequency_hz: f32,
     damping: f32,

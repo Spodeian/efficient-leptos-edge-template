@@ -43,8 +43,8 @@ graph LR
 - **Cross-Target Parallelism (`spodeian-parallel`)**:
   - During static site generation (`ssg`) and host unit tests, `ParametricPreviewConfig::sample_points` and `batch_harmonic_sweep` execute across Rayon's work-stealing thread pool (`par_iter`).
   - Inside the `wasm32` browser bundle (`crates/web` compiled with `+simd128,+bulk-memory,+nontrapping-fptoint` via `.cargo/config.toml`), `spodeian-parallel` compiles with zero synchronization overhead down to LLVM auto-vectorized sequential loops.
-- **WebGPU Compute Path (`PARAMETRIC_HARMONIC_WGSL_SHADER` + `sml-kernel`)**:
-  - Developers adding GPU-accelerated simulations can feed `PARAMETRIC_HARMONIC_WGSL_SHADER` directly into `sml_kernel::WgpuContext::new_async().await` (gated by `spodeian_web_utils::has_webgpu_support()`) and validate outputs against `ParametricPreviewConfig::evaluate_harmonic_wgsl_cpu_reference`.
+- **WebGPU Compute Path (`PARAMETRIC_HARMONIC_WGSL_SHADER`)**:
+  - Developers adding GPU-accelerated simulations can feed `PARAMETRIC_HARMONIC_WGSL_SHADER` into a `wgpu` compute pipeline (gated by `spodeian_web_utils::has_webgpu_support()`) and validate outputs against `ParametricPreviewConfig::evaluate_harmonic_wgsl_cpu_reference`.
 
 ---
 
